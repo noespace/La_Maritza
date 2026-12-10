@@ -110,14 +110,23 @@ button {
 }
 button[aria-pressed="true"] { color: #fff8eb; background: var(--wine); border-color: var(--wine); }
 button:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
-#status { margin: 0; font-size: .76rem; color: #684634; }
+.speed { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; }
+.speed select {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #a48264;
+  border-radius: .5rem;
+  padding: .35rem;
+  font: inherit;
+}
+#status {  margin: 0; font-size: .76rem; color: #684634; }
 </style>
 <main>
 <div class="stage"><div id="reader" tabindex="0" aria-label="Surat">
 <article>
 <header class="letter-cover">
 <h1>La Maritza</h1>
-<p class="recipient">Untuk Andrean</p>
+<p class="recipient">Untuk ANDREAN TITON</p>
 <div class="letter-rule" aria-hidden="true">◆</div>
 </header>
 <p class="date">Karawang, 9 Desember 2026</p>
@@ -140,13 +149,22 @@ button:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
 <p>…..</p>
 <p>Lalu saya minta maaf karena kebanyakan protes, sebetulnya background emailmu itu lushyuw kalau dibaca dari laptop, tapi di hp diaa kayak pixelized fontnya, rada kabur. Atau lcd saya butut ya? sehingga tidak sanggup menampung cutenessnya? Begitu pokoknya.</p>
 <p>Udah itu aja deh, dadah.</p>
-<p class="signature">Aliefi Mutiara Syafitiri.</p>
+<p class="signature">Aliefi Mutiara Syafitri.</p>
 </article></div></div>
 <footer>
 <audio controls preload="metadata" src="./suara.mp3" aria-label="Rekaman La Maritza"></audio>
 <div class="controls">
 <button id="follow" type="button" aria-pressed="true">Ikuti audio</button>
 <button id="restart" type="button">Dari awal</button>
+<label class="speed">Kecepatan teks
+<select id="text-speed">
+<option value="0.85">0,85×</option>
+<option value="1" selected>1×</option>
+<option value="1.15">1,15×</option>
+<option value="1.25">1,25×</option>
+<option value="1.5">1,5×</option>
+</select>
+</label>
 <p id="status" role="status"></p>
 </div>
 </footer>
@@ -156,11 +174,13 @@ const recording = document.querySelector('audio');
 const reader = document.querySelector('#reader');
 const follow = document.querySelector('#follow');
 const status = document.querySelector('#status');
+const textSpeed = document.querySelector('#text-speed');
 let frame = 0;
 
 function alignText() {
   if (follow.getAttribute('aria-pressed') === 'false' || !Number.isFinite(recording.duration) || recording.duration <= 0) return;
-  reader.scrollTop = (reader.scrollHeight - reader.clientHeight) * recording.currentTime / recording.duration;
+  const progress = Math.min(1, recording.currentTime * Number(textSpeed.value) / recording.duration);
+  reader.scrollTop = (reader.scrollHeight - reader.clientHeight) * progress;
 }
 
 function tick() {
@@ -191,6 +211,7 @@ for (const event of ['loadedmetadata', 'seeked', 'pause', 'ended']) {
 recording.addEventListener('error', () => {
   status.textContent = 'Audio gagal dimuat. Pastikan suara.mp3 ada di folder yang sama.';
 });
+textSpeed.addEventListener('change', () => setFollow(true));
 follow.addEventListener('click', () => setFollow(follow.getAttribute('aria-pressed') === 'false'));
 for (const event of ['wheel', 'touchmove']) {
   reader.addEventListener(event, () => setFollow(false), { passive:true });
