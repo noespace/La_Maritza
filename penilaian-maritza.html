@@ -138,31 +138,31 @@ body { background: #f4e8d4; } #penilaian { border-top: 0; } article { min-height
 <a class="back-link" href="./la-maritza-surat.html">← Kembali ke surat</a>
 <section id="penilaian" aria-labelledby="review-title">
 <h2 id="review-title" tabindex="-1">Gimana, Ran?</h2>
-<p>Geser nilainya dari 1 sampai 10. Pakai koma juga boleh.</p>
+<p>Geser nilainya dari 1 sampai 10</p>
 <form id="rating-form">
 <div id="ratings"></div>
 <label for="komentar">Komentar bebas</label>
 <textarea id="komentar" maxlength="1200" placeholder="Kalau ada yang mau disampaikan…"></textarea>
 <button type="submit">Buka draf email</button>
-<p class="form-note">Hasilnya disiapkan untuk aliefims@gmail.com. Ketuk Kirim di aplikasi email.</p>
+<p class="form-note">Kirim.</p>
 </form>
 </section>
 </article>
 <script>
 const criteria = [
-  ['Keasikan', 'Seberapa asik dibaca atau didengar?'],
-  ['Alur cerita', 'Seberapa enak diikuti?'],
-  ['Suara', 'Seberapa enak didengarkan?'],
+  ['Keasikan', 'Asik ga?'],
+  ['Alur cerita', 'Nyambung ga?'],
+  ['Suara', 'Masuk ga?'],
   ['Cringeness', '1 = aman, 10 = cringe maksimal.'],
   ['Andrean tersenyum?', '1 = sama sekali enggak, 10 = senyum lebar.'],
-  ['Potensi Aliefi jadi penutur cerita', 'Jujur aja, Ran.']
+  ['Potensi Aliefi jadi penutur cerita', 'ada ga?']
 ];
 const reactions = [
-  'Masa segitu?', 'Ran, serius?', 'Aduh, ini perlu direnungkan.',
-  'Oke, saya catat dengan tenang.', 'Pas di tengah, ya?',
-  'Nah, mulai ada harapan.', 'Lumayan juga ternyata.',
-  'Wah, boleh saya ceritain ke orang?', 'Dikit lagi sempurna, Ran.',
-  'Ini penilaian resmi atau Anda lagi baik?'
+  'Hiks', 'serius?', 'Huuuuft',
+  'yah', 'hmmp',
+  'KKM', 'Lumayan',
+  'Standar', 'Yang Bener?',
+  'Hoax'
 ];
 const formatScore = value => Number(value).toLocaleString('id-ID', { maximumFractionDigits: 1 });
 const sliders = criteria.map(([title, description], index) => {
@@ -192,7 +192,7 @@ document.querySelector('#rating-form').addEventListener('submit', event => {
   event.preventDefault();
   const scores = criteria.map(([title], index) => title + ': ' + formatScore(sliders[index].value) + '/10');
   const comment = document.querySelector('#komentar').value.trim();
-  const body = ['Hai Aliefi,', '', 'Ini penilaian saya untuk La Maritza.', '', ...scores,
+  const body = ['Hai Maniezt,', '', 'Ini penilaian saya untukmu.', '', ...scores,
     '', 'Komentar bebas:', comment || '—', '', 'Andrean'].join('\r\n');
   window.location.href = 'mailto:aliefims@gmail.com?subject=' + encodeURIComponent('Penilaian La Maritza') + '&body=' + encodeURIComponent(body);
 });
